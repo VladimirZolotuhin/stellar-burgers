@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { FC, SyntheticEvent, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TConstructorIngredient } from '@utils-types';
 import { BurgerConstructorUI } from '@ui';
@@ -23,7 +23,9 @@ export const BurgerConstructor: FC = () => {
   const orderError = useSelector(selectConstructorError);
   const user = useSelector(selectUser);
 
-  const onOrderClick = () => {
+  const onOrderSubmit = (event: SyntheticEvent) => {
+    event.preventDefault();
+
     if (!constructorItems.bun || orderRequest) return;
 
     if (!user) {
@@ -61,7 +63,7 @@ export const BurgerConstructor: FC = () => {
         orderRequest={orderRequest}
         constructorItems={constructorItems}
         orderModalData={orderModalData}
-        onOrderClick={onOrderClick}
+        onOrderSubmit={onOrderSubmit}
         closeOrderModal={closeOrderModal}
       />
       {orderError && (

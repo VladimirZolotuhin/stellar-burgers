@@ -1,4 +1,8 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import {
+  createAsyncThunk,
+  createSlice,
+  type PayloadAction
+} from '@reduxjs/toolkit';
 import { getOrdersApi } from '@api';
 import { TOrder } from '@utils-types';
 
@@ -27,7 +31,11 @@ const profileOrdersSlice = createSlice({
     selectProfileOrdersLoading: (state) => state.isLoading,
     selectProfileOrdersError: (state) => state.error
   },
-  reducers: {},
+  reducers: {
+    setProfileOrdersFromSocket: (state, action: PayloadAction<TOrder[]>) => {
+      state.orders = action.payload;
+    }
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchProfileOrders.pending, (state) => {
@@ -44,6 +52,8 @@ const profileOrdersSlice = createSlice({
       });
   }
 });
+
+export const { setProfileOrdersFromSocket } = profileOrdersSlice.actions;
 
 export const {
   selectProfileOrders,

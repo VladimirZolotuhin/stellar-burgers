@@ -8,12 +8,17 @@ import {
   selectProfileOrders,
   selectProfileOrdersLoading
 } from '@slices/profileOrdersSlice';
+import { selectUser } from '@slices/userSlice';
+import { useProfileOrdersSocket } from '../../hooks/useProfileOrdersSocket';
 
 export const ProfileOrders: FC = () => {
   const dispatch = useDispatch();
+  const user = useSelector(selectUser);
   const orders = useSelector(selectProfileOrders);
   const isProfileOrdersLoading = useSelector(selectProfileOrdersLoading);
   const profileOrdersError = useSelector(selectProfileOrdersError);
+
+  useProfileOrdersSocket(Boolean(user));
 
   useEffect(() => {
     dispatch(fetchProfileOrders());

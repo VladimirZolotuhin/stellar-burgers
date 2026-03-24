@@ -15,7 +15,7 @@ export const BurgerConstructorUI: FC<BurgerConstructorUIProps> = ({
   orderRequest,
   price,
   orderModalData,
-  onOrderClick,
+  onOrderSubmit,
   closeOrderModal
 }) => (
   <section className={styles.burger_constructor}>
@@ -73,20 +73,23 @@ export const BurgerConstructorUI: FC<BurgerConstructorUIProps> = ({
         Выберите булки
       </div>
     )}
-    <div className={`${styles.total} mt-10 mr-4`}>
+    <form
+      className={`${styles.total} mt-10 mr-4`}
+      onSubmit={onOrderSubmit}
+      name='burger-order'
+    >
       <div className={`${styles.cost} mr-10`}>
         <p className={`text ${styles.text} mr-2`}>{price}</p>
         <CurrencyIcon type='primary' />
       </div>
       <Button
-        htmlType='button'
+        htmlType='submit'
         type='primary'
         size='large'
         children='Оформить заказ'
-        onClick={onOrderClick}
         disabled={!constructorItems.bun || orderRequest}
       />
-    </div>
+    </form>
 
     {orderRequest && (
       <Modal onClose={closeOrderModal} title={'Оформляем заказ...'}>

@@ -1,3 +1,4 @@
+import { SyntheticEvent } from 'react';
 import { TConstructorIngredient, TOrder } from '@utils-types';
 
 export type BurgerConstructorUIProps = {
@@ -8,6 +9,6 @@ export type BurgerConstructorUIProps = {
   orderRequest: boolean;
   price: number;
   orderModalData: TOrder | null;
-  onOrderClick: () => void;
+  onOrderSubmit: (event: SyntheticEvent) => void;
   closeOrderModal: () => void;
 };

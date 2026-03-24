@@ -2,10 +2,12 @@ import React, { FC } from 'react';
 import { OrderStatusProps } from './type';
 import { OrderStatusUI } from '@ui';
 
-const statusText: { [key: string]: string } = {
+const STATUS_LABELS: Record<string, string> = {
   pending: 'Готовится',
   done: 'Выполнен',
-  created: 'Создан'
+  created: 'Создан',
+  canceled: 'Отменён',
+  cancelled: 'Отменён'
 };
 
 export const OrderStatus: FC<OrderStatusProps> = ({ status }) => {
@@ -17,9 +19,15 @@ export const OrderStatus: FC<OrderStatusProps> = ({ status }) => {
     case 'done':
       textStyle = '#00CCCC';
       break;
+    case 'canceled':
+    case 'cancelled':
+      textStyle = '#8585AD';
+      break;
     default:
       textStyle = '#F2F2F3';
   }
 
-  return <OrderStatusUI textStyle={textStyle} text={statusText[status]} />;
+  const text = STATUS_LABELS[status] ?? status;
+
+  return <OrderStatusUI textStyle={textStyle} text={text} />;
 };

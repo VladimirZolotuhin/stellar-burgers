@@ -8,12 +8,15 @@ import {
   selectFeedLoading,
   selectFeedOrders
 } from '@slices/feedSlice';
+import { useFeedOrdersSocket } from '../../hooks/useFeedOrdersSocket';
 
 export const Feed: FC = () => {
   const dispatch = useDispatch();
   const orders = useSelector(selectFeedOrders);
   const isFeedLoading = useSelector(selectFeedLoading);
   const feedError = useSelector(selectFeedError);
+
+  useFeedOrdersSocket();
 
   useEffect(() => {
     dispatch(fetchFeeds());
