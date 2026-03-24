@@ -1,8 +1,10 @@
-import { Dispatch, SetStateAction, SyntheticEvent } from 'react';
+import { ChangeEvent, SyntheticEvent } from 'react';
 
-export type PageUIProps = {
+export type FormPageUIProps<T extends Record<string, string>> = {
   errorText: string | undefined;
-  email: string;
-  setEmail: Dispatch<SetStateAction<string>>;
-  handleSubmit: (e: SyntheticEvent) => void;
+  values: T;
+  handleChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  handleSubmit: (event: SyntheticEvent) => void;
 };
+
+export type PageUIProps = FormPageUIProps<{ email: string }>;

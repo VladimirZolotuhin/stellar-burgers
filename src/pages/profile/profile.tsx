@@ -1,26 +1,39 @@
 import { ProfileUI } from '@ui-pages';
-import { FC, SyntheticEvent, useEffect, useState } from 'react';
+import { Preloader } from '@ui';
+import { FC, SyntheticEvent, useEffect } from 'react';
+import { useDispatch, useSelector } from '@store';
+import {
+  selectProfileError,
+  selectProfileLoading,
+  selectUser,
+  updateUser
+} from '@slices/userSlice';
+import { TRegisterData } from '@api';
+import { useForm } from '../../hooks/useForm';
 
 export const Profile: FC = () => {
-  /** TODO: взять переменную из стора */
-  const user = {
-    name: '',
-    email: ''
-  };
+  const dispatch = useDispatch();
+  const user = useSelector(selectUser);
+  const isProfileLoading = useSelector(selectProfileLoading);
+  const profileError = useSelector(selectProfileError);
 
-  const [formValue, setFormValue] = useState({
-    name: user.name,
-    email: user.email,
+  const {
+    values: formValue,
+    handleChange,
+    setValues
+  } = useForm({
+    name: '',
+    email: '',
     password: ''
   });
 
   useEffect(() => {
-    setFormValue((prevState) => ({
-      ...prevState,
+    setValues({
       name: user?.name || '',
-      email: user?.email || ''
-    }));
-  }, [user]);
+      email: user?.email || '',
+      password: ''
+    });
+  }, [user, setValues]);
 
   const isFormChanged =
     formValue.name !== user?.name ||
@@ -29,23 +42,38 @@ export const Profile: FC = () => {
 
   const handleSubmit = (e: SyntheticEvent) => {
     e.preventDefault();
+
+    const updatedUserData: Partial<TRegisterData> = {};
+
+    if (formValue.name !== user?.name) {
+      updatedUserData.name = formValue.name;
+    }
+
+    if (formValue.email !== user?.email) {
+      updatedUserData.email = formValue.email;
+    }
+
+    if (formValue.password) {
+      updatedUserData.password = formValue.password;
+    }
+
+    if (Object.keys(updatedUserData).length > 0) {
+      dispatch(updateUser(updatedUserData));
+    }
   };
 
   const handleCancel = (e: SyntheticEvent) => {
     e.preventDefault();
-    setFormValue({
-      name: user.name,
-      email: user.email,
+    setValues({
+      name: user?.name || '',
+      email: user?.email || '',
       password: ''
     });
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormValue((prevState) => ({
-      ...prevState,
-      [e.target.name]: e.target.value
-    }));
-  };
+  if (isProfileLoading) {
+    return <Preloader />;
+  }
 
   return (
     <ProfileUI
@@ -53,9 +81,8 @@ export const Profile: FC = () => {
       isFormChanged={isFormChanged}
       handleCancel={handleCancel}
       handleSubmit={handleSubmit}
-      handleInputChange={handleInputChange}
+      handleInputChange={handleChange}
+      updateUserError={profileError ?? undefined}
     />
   );
-
-  return null;
 };

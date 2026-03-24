@@ -1,7 +1,6 @@
-import { Dispatch, SetStateAction } from 'react';
-import { PageUIProps } from '../common-type';
+import { FormPageUIProps } from '../common-type';
 
-export type LoginUIProps = PageUIProps & {
+export type LoginUIProps = FormPageUIProps<{
+  email: string;
   password: string;
-  setPassword: Dispatch<SetStateAction<string>>;
-};
+}>;

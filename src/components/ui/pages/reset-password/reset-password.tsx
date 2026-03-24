@@ -10,11 +10,9 @@ import { ResetPasswordUIProps } from './type';
 
 export const ResetPasswordUI: FC<ResetPasswordUIProps> = ({
   errorText,
-  password,
-  setPassword,
-  handleSubmit,
-  token,
-  setToken
+  values,
+  handleChange,
+  handleSubmit
 }) => (
   <main className={styles.container}>
     <div className={`pt-6 ${styles.wrapCenter}`}>
@@ -26,8 +24,8 @@ export const ResetPasswordUI: FC<ResetPasswordUIProps> = ({
       >
         <div className='pb-6'>
           <PasswordInput
-            onChange={(e) => setPassword(e.target.value)}
-            value={password}
+            onChange={handleChange}
+            value={values.password}
             name='password'
           />
         </div>
@@ -35,8 +33,8 @@ export const ResetPasswordUI: FC<ResetPasswordUIProps> = ({
           <Input
             type='text'
             placeholder='Введите код из письма'
-            onChange={(e) => setToken(e.target.value)}
-            value={token}
+            onChange={handleChange}
+            value={values.token}
             name='token'
             error={false}
             errorText=''
