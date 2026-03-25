@@ -1,9 +1,7 @@
-import { Dispatch, SetStateAction } from 'react';
-import { PageUIProps } from '../common-type';
+import { FormPageUIProps } from '../common-type';
 
-export type RegisterUIProps = PageUIProps & {
+export type RegisterUIProps = FormPageUIProps<{
+  name: string;
+  email: string;
   password: string;
-  userName: string;
-  setPassword: Dispatch<SetStateAction<string>>;
-  setUserName: Dispatch<SetStateAction<string>>;
-};
+}>;

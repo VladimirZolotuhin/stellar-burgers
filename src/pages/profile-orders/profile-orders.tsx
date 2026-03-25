@@ -1,10 +1,40 @@
 import { ProfileOrdersUI } from '@ui-pages';
-import { TOrder } from '@utils-types';
-import { FC } from 'react';
+import { Preloader } from '@ui';
+import { FC, useEffect } from 'react';
+import { useDispatch, useSelector } from '@store';
+import {
+  fetchProfileOrders,
+  selectProfileOrdersError,
+  selectProfileOrders,
+  selectProfileOrdersLoading
+} from '@slices/profileOrdersSlice';
+import { selectUser } from '@slices/userSlice';
+import { useProfileOrdersSocket } from '../../hooks/useProfileOrdersSocket';
 
 export const ProfileOrders: FC = () => {
-  /** TODO: взять переменную из стора */
-  const orders: TOrder[] = [];
+  const dispatch = useDispatch();
+  const user = useSelector(selectUser);
+  const orders = useSelector(selectProfileOrders);
+  const isProfileOrdersLoading = useSelector(selectProfileOrdersLoading);
+  const profileOrdersError = useSelector(selectProfileOrdersError);
+
+  useProfileOrdersSocket(Boolean(user));
+
+  useEffect(() => {
+    dispatch(fetchProfileOrders());
+  }, [dispatch]);
+
+  if (isProfileOrdersLoading) {
+    return <Preloader />;
+  }
+
+  if (profileOrdersError) {
+    return (
+      <p className='text text_type_main-medium text_color_error'>
+        {profileOrdersError}
+      </p>
+    );
+  }
 
   return <ProfileOrdersUI orders={orders} />;
 };

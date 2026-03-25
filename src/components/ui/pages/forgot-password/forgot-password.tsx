@@ -7,8 +7,8 @@ import { PageUIProps } from '../common-type';
 
 export const ForgotPasswordUI: FC<PageUIProps> = ({
   errorText,
-  email,
-  setEmail,
+  values,
+  handleChange,
   handleSubmit
 }) => (
   <main className={styles.container}>
@@ -23,8 +23,8 @@ export const ForgotPasswordUI: FC<PageUIProps> = ({
           <Input
             type='email'
             placeholder='Укажите e-mail'
-            onChange={(e) => setEmail(e.target.value)}
-            value={email}
+            onChange={handleChange}
+            value={values.email}
             name='email'
             error={false}
             errorText=''

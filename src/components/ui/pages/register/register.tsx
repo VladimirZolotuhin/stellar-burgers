@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import {
   Input,
   Button,
@@ -10,13 +10,9 @@ import { RegisterUIProps } from './type';
 
 export const RegisterUI: FC<RegisterUIProps> = ({
   errorText,
-  email,
-  setEmail,
-  handleSubmit,
-  password,
-  setPassword,
-  userName,
-  setUserName
+  values,
+  handleChange,
+  handleSubmit
 }) => (
   <main className={styles.container}>
     <div className={`pt-6 ${styles.wrapCenter}`}>
@@ -31,8 +27,8 @@ export const RegisterUI: FC<RegisterUIProps> = ({
             <Input
               type='text'
               placeholder='Имя'
-              onChange={(e) => setUserName(e.target.value)}
-              value={userName}
+              onChange={handleChange}
+              value={values.name}
               name='name'
               error={false}
               errorText=''
@@ -43,9 +39,9 @@ export const RegisterUI: FC<RegisterUIProps> = ({
             <Input
               type='email'
               placeholder='E-mail'
-              onChange={(e) => setEmail(e.target.value)}
-              value={email}
-              name={'email'}
+              onChange={handleChange}
+              value={values.email}
+              name='email'
               error={false}
               errorText=''
               size={'default'}
@@ -53,8 +49,8 @@ export const RegisterUI: FC<RegisterUIProps> = ({
           </div>
           <div className='pb-6'>
             <PasswordInput
-              onChange={(e) => setPassword(e.target.value)}
-              value={password}
+              onChange={handleChange}
+              value={values.password}
               name='password'
             />
           </div>
